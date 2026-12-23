@@ -1,0 +1,105 @@
+AI Intern Assignment: Build a Tool-Using Travel Assistant
+
+Objective
+
+Build an AI assistant that helps a customer find an available hotel, obtain a
+complete price quote, and understand the cancellation policy. The assistant
+must use the supplied mock tools to retrieve this information.
+
+Please submit your solution within 2-3 days of receiving this assignment.
+A command-line chat interface is sufficient. Deployment is not required.
+
+What we provide
+
+The accompanying starter pack includes a small fictional hotel dataset, three
+working Python tools, usage examples, and a way to simulate tool failures.
+The tools run without third-party dependencies. See START_HERE.txt for setup,
+function signatures, fixture assumptions, and expected example outputs.
+
+Your task
+
+Connect an LLM to these tools:
+
+1. search_availability: Find available hotel rates for a destination, dates,
+   and adult count.
+2. calculate_quote: Retrieve the complete price for a selected hotel and rate,
+   including taxes and fees.
+3. get_cancellation_policy: Retrieve cancellation terms for that hotel, rate,
+   and check-in date.
+
+The model should decide which tools to call and supply their arguments. Ordinary
+code can validate inputs, enforce limits, and handle errors. Define your own
+model-facing tool schemas and implement the tool execution loop. Use hotel and
+rate IDs returned by search when making subsequent tool calls.
+
+Example customer request
+
+"Find a hotel in Goa for two adults from 12-14 January 2027, under INR 6,000 per
+night. Tell me the total price and whether I can cancel."
+
+The assistant should return suitable available options, retrieve a quote and
+policy for each option it presents, and explain the nightly price, full stay
+total, and cancellation terms clearly.
+
+Required behavior
+
+- Ask a focused follow-up question when essential information is missing, and
+  retain the customer's previous details when they reply.
+- Validate dates and guest counts. Explain invalid or unsupported requests.
+- Respect the stated budget. In this exercise, a nightly budget refers to the
+  room price before taxes and fees; state that assumption and show the full
+  quote separately.
+- Ground availability, prices, and cancellation claims in tool results. Access
+  hotel information through the tools rather than reading the dataset directly.
+- Handle no matching results and tool errors clearly, without inventing an
+  answer. Keep any retries bounded.
+- Record tool names, arguments, results, and errors so we can inspect execution.
+  Private model reasoning is not required.
+
+Scope
+
+Use one room, adult guests, INR prices, and the January 2027 date range supported
+by the starter pack. All data and pricing rules are fictional. The assistant
+provides information only; booking and payment functionality are outside scope.
+
+You may use any accessible hosted or local model and any framework, or call the
+model directly. You may port the tools to another language while preserving
+their behavior. Keep the supplied data and pricing rules unchanged.
+
+Scenarios to demonstrate
+
+1. The complete Goa request above.
+2. Missing information: "Find a hotel in Goa for two adults," followed by the
+   customer's dates in a second message.
+3. Invalid dates: check-out before check-in.
+4. No suitable option: Goa, 12-14 January 2027, two adults, under INR 3,000/night.
+5. A tool failure: run with the quote tool's simulated timeout enabled.
+
+Submit
+
+- A repository link or ZIP containing runnable code, prompts, tool definitions,
+  and dependency information. Exclude credentials and API keys.
+- A README explaining setup, how to run the assistant, your model choice, key
+  design decisions, assumptions, time spent, and known limitations.
+- Saved conversations and tool logs for the five scenarios above. Clearly label
+  any scenario that does not work yet.
+- A short note describing any AI coding tools or external references you used.
+
+Send your submission through the channel in which you received this assignment.
+
+Evaluation
+
+30% - Correct tool selection, arguments, sequencing, and use of returned IDs.
+25% - Accurate answers grounded in tool results, including prices and policies.
+20% - Handling clarification, invalid input, no matches, and tool failures.
+15% - Clear, maintainable code and reproducible setup.
+10% - Clear explanation of decisions, limitations, and demonstrated behavior.
+
+A working core flow and honest limitations are more valuable than extra features.
+Visual polish and deployment do not carry additional marks. AI assistance is
+allowed; you should understand and be able to explain the code you submit.
+
+Follow-up
+
+Be prepared for a short walkthrough and a small requirement change so we can
+discuss your approach and how you adapt it.
