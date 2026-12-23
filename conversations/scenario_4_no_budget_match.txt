@@ -1,0 +1,24 @@
+SCENARIO 4 — NO HOTEL WITHIN BUDGET
+
+You: Find hotels in Goa from 2027-01-12 to 2027-01-14 for 2 adults. My maximum budget is 3000 rupees per night.
+
+[TOOL CALL] search_availability
+
+[ARGUMENTS]
+{'destination': 'Goa', 'check_in': '2027-01-12', 'check_out': '2027-01-14', 'adults': 2}
+
+[ATTEMPT] 1/2
+
+[RESULT]
+{
+  'currency': 'INR',
+  'check_in': '2027-01-12',
+  'check_out': '2027-01-14',
+  'adults': 2,
+  'results': [],
+  'budget_filter_inr': 3000
+}
+
+Travel Assistant:
+
+No hotels are available in Goa within your maximum budget of 3,000 rupees per night for the dates of January 12 to January 14, 2027.

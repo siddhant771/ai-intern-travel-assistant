@@ -1,0 +1,76 @@
+SCENARIO 2 — MISSING DATES FOLLOW-UP
+
+You: Find available hotels in Goa for 2 adults.
+
+[TOOL CALL] search_availability
+
+[ARGUMENTS]
+{'destination': 'Goa', 'adults': 2, 'check_in': '2025-04-01', 'check_out': '2025-04-03'}
+
+[ATTEMPT] 1/2
+
+[TOOL ERROR] Attempt 1: Use stays from 2027-01-10 through 2027-01-31, with check-out by 2027-02-01.
+
+Travel Assistant:
+
+Available dates for booking in Goa are between January 10, 2027, and January 31, 2027 (with check-out by February 1, 2027).
+
+Could you please let me know your preferred check-in and check-out dates within this range, and if you have a nightly budget in mind?
+
+You: My check-in date is January 12, 2027, and my check-out date is January 14, 2027.
+
+[TOOL CALL] search_availability
+
+[ARGUMENTS]
+{'check_out': '2027-01-14', 'destination': 'Goa', 'adults': 2, 'check_in': '2027-01-12'}
+
+[ATTEMPT] 1/2
+
+[RESULT]
+{
+  'currency': 'INR',
+  'check_in': '2027-01-12',
+  'check_out': '2027-01-14',
+  'adults': 2,
+  'results': [
+    {
+      'hotel_id': 'GOA-101',
+      'rate_id': 'GOA-101-FLEX',
+      'name': 'Palm Grove Stay',
+      'destination': 'Goa',
+      'nightly_rate_inr': 4500,
+      'max_adults': 2
+    },
+    {
+      'hotel_id': 'GOA-102',
+      'rate_id': 'GOA-102-FLEX',
+      'name': 'Seabreeze Retreat',
+      'destination': 'Goa',
+      'nightly_rate_inr': 6200,
+      'max_adults': 3
+    },
+    {
+      'hotel_id': 'GOA-103',
+      'rate_id': 'GOA-103-SAVER',
+      'name': 'Old Quarter Rooms',
+      'destination': 'Goa',
+      'nightly_rate_inr': 3800,
+      'max_adults': 2
+    }
+  ]
+}
+
+Travel Assistant:
+
+Here are the available hotels in Goa for 2 adults from January 12, 2027, to January 14, 2027:
+
+1. Palm Grove Stay (Hotel ID: GOA-101)
+   Nightly rate: ₹4,500 INR
+
+2. Seabreeze Retreat (Hotel ID: GOA-102)
+   Nightly rate: ₹6,200 INR
+
+3. Old Quarter Rooms (Hotel ID: GOA-103)
+   Nightly rate: ₹3,800 INR
+
+Do you have a nightly budget in mind, or would you like a price quote or cancellation policy for any of these hotels?

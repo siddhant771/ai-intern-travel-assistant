@@ -1,0 +1,23 @@
+
+SCENARIO 5 — QUOTE TOOL TIMEOUT
+
+You: Get the total booking quote for Palm Grove Stay, hotel ID GOA-101, rate ID GOA-101-FLEX, for 2 adults from 2027-01-12 to 2027-01-14.
+
+[TOOL CALL] calculate_quote
+
+[ARGUMENTS]
+{'hotel_id': 'GOA-101', 'check_out': '2027-01-14', 'adults': 2, 'check_in': '2027-01-12', 'rate_id': 'GOA-101-FLEX'}
+
+[ATTEMPT] 1/2
+
+[TOOL ERROR] Attempt 1: The mock provider timed out. Please try again later.
+
+[RETRY] Retrying tool call...
+
+[ATTEMPT] 2/2
+
+[TOOL ERROR] Attempt 2: The mock provider timed out. Please try again later.
+
+Travel Assistant:
+
+The request to calculate the booking quote for Palm Grove Stay timed out due to a connection issue with the provider. Please try again later.

@@ -1,0 +1,92 @@
+SCENARIO 1 — COMPLETE GOA REQUEST
+
+You: Find hotels in Goa from 2027-01-12 to 2027-01-14 for 2 adults. My budget is under 6000 rupees per night. Show me the total quote for Palm Grove Stay and its cancellation policy.
+
+[TOOL CALL] search_availability
+
+[ARGUMENTS]
+{'check_out': '2027-01-14', 'destination': 'Goa', 'check_in': '2027-01-12', 'adults': 2}
+
+[ATTEMPT] 1/2
+
+[RESULT]
+{
+  'currency': 'INR',
+  'check_in': '2027-01-12',
+  'check_out': '2027-01-14',
+  'adults': 2,
+  'results': [
+    {
+      'hotel_id': 'GOA-101',
+      'rate_id': 'GOA-101-FLEX',
+      'name': 'Palm Grove Stay',
+      'destination': 'Goa',
+      'nightly_rate_inr': 4500,
+      'max_adults': 2
+    },
+    {
+      'hotel_id': 'GOA-103',
+      'rate_id': 'GOA-103-SAVER',
+      'name': 'Old Quarter Rooms',
+      'destination': 'Goa',
+      'nightly_rate_inr': 3800,
+      'max_adults': 2
+    }
+  ],
+  'budget_filter_inr': 6000
+}
+
+[TOOL CALL] calculate_quote
+
+[ARGUMENTS]
+{'check_out': '2027-01-14', 'hotel_id': 'GOA-101', 'check_in': '2027-01-12', 'adults': 2, 'rate_id': 'GOA-101-FLEX'}
+
+[ATTEMPT] 1/2
+[TOOL ERROR] Attempt 1: The mock provider timed out. Please try again later.
+
+[RETRY] Retrying tool call...
+
+[ATTEMPT] 2/2
+[TOOL ERROR] Attempt 2: The mock provider timed out. Please try again later.
+
+[TOOL CALL] get_cancellation_policy
+
+[ARGUMENTS]
+{'check_in': '2027-01-12', 'rate_id': 'GOA-101-FLEX', 'hotel_id': 'GOA-101'}
+
+[ATTEMPT] 1/2
+
+[RESULT]
+{
+  'hotel_id': 'GOA-101',
+  'rate_id': 'GOA-101-FLEX',
+  'check_in': '2027-01-12',
+  'timezone': 'Asia/Kolkata',
+  'free_cancellation_deadline': '2027-01-09T18:00:00+05:30',
+  'policy': 'Cancel at or before 2027-01-09T18:00:00+05:30 for a full refund of the quoted total. After that deadline, cancellation forfeits the full quoted total.'
+}
+
+[TOOL CALL] calculate_quote
+
+[ARGUMENTS]
+{'rate_id': 'GOA-101-FLEX', 'check_out': '2027-01-14', 'check_in': '2027-01-12', 'hotel_id': 'GOA-101', 'adults': 2}
+
+[ATTEMPT] 1/2
+[TOOL ERROR] Attempt 1: The mock provider timed out. Please try again later.
+
+[RETRY] Retrying tool call...
+
+[ATTEMPT] 2/2
+[TOOL ERROR] Attempt 2: The mock provider timed out. Please try again later.
+
+Travel Assistant:
+
+I found Palm Grove Stay in Goa for your dates (2027-01-12 to 2027-01-14) with a nightly rate of ₹4,500, which is within your budget of ₹6,000 per night.
+
+However, the quote calculation service timed out when attempting to retrieve the exact total price.
+
+Free Cancellation Deadline: January 9, 2027, at 6:00 PM IST.
+
+After the deadline, cancellations forfeit the full quoted total.
+
+The assistant correctly reported the timeout rather than inventing a quote.

@@ -1,0 +1,7 @@
+SCENARIO 3 — INVALID CHECKOUT DATE
+
+You: Find hotels in Goa for 2 adults. Check-in is January 14, 2027, and check-out is January 12, 2027.
+
+Travel Assistant:
+
+It looks like your check-out date (January 12, 2027) is before your check-in date (January 14, 2027). Could you please double-check your dates and let me know the correct check-in and check-out dates? Also, if you have a nightly budget in mind, please let me know!
