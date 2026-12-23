@@ -45,8 +45,15 @@ Rules:
 11. If a tool fails, never invent its result.
 12. If a tool times out after retries, explain that the result
     could not be retrieved.
+13. Never assume, guess, or invent check-in or check-out dates.
+14. If either date is missing, ask the user for it before calling
+    search_availability.
+15. Never call search_availability unless both dates are explicitly
+    provided in the conversation.
+16. When the user provides missing dates in a follow-up, retain the
+    previously provided destination and number of adults.
+17. Validate that check-out is after check-in before searching.
 """
-
 
 class TravelAgent:
 
